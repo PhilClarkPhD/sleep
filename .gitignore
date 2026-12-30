@@ -1,7 +1,6 @@
 model_artifacts/**/*.csv
 .direnv/
 .direnv/
-*model_config.json
 *fs_config.json
 *.DS_Store
 .envrc
@@ -12,3 +11,5 @@ feature_store/
 logs.log
 model_cards/
 *.ipynb_checkpoints
+.Rhistory
+.venv/

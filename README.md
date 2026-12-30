@@ -1,35 +1,99 @@
-# Mora sleep analysis
+# Mora Sleep Scoring
 
-[video walkthrough](https://www.youtube.com/watch?v=5LG8gb8FvUw)
+Automated sleep-state scoring (Wake, Non REM, REM) for rat EEG/EMG recordings in
+10-second epochs. A trained XGBoost model does the first pass; a web app lets you
+check, correct, and export the scores.
 
-## Setup
-Run `python -m pip install -r requirements.txt`
+Three parts, all in this repo:
 
-## Running sample data
-1. Run `python Mora.py`
-2. Click `Load Data` and select `sample_signal.wav` in the sample data folder
-3. Click on the EEG graph and press the left and right arrow keys to move through the data
-4. To see some example scores, click `Load Scores` and select `sample_scores.txt` in the sample data folder
-5. Press W,E,R,T to change the scores manually and save scores to a .txt file by clicking `Export Scores`
-6. Now let's use machine learning to automatically score the data - clear the current scores by clicking `Clear Scores`
-7. In the model tab, click `Load Model` and select the .pkl file in sample data folder, then click `Score Data`
-8. A window will pop up, pre-populated with the number `2`, click `"Ok"` and wait a few moments
-9. Go back to the home tab to see how well the model worked!
+| Part | What it is | Where |
+|---|---|---|
+| **Web app (GUI)** | Browser page: upload a WAV, see the hypnogram and signals, fix scores, export CSV | `frontend/` |
+| **API (backend)** | Python server that runs the model. The GUI and the CLI both call it | `backend/` |
+| **Model + features** | Feature engineering (`sleep_features/`), training and evaluation (`model/`) | `sleep_features/`, `model/` |
 
-## *In this repo...*
-* **sample_data:** This folder contains sample EEG/EMG data, example scores, and the classification model saved as a .pkl file
-* **Mora.py:** This file contains the PyQT code for running the application, including all plots, buttons, etc. See the walkthrough video above!
-* **model/:** This folder contains all the code to train and save models. 
-* **data_processing/:** This folder contains the modules needed for feature engineering and data pre-processing.
-* **requirements.txt:** Dependencies for running this program
+Everything runs on your own computer: you start the API and the GUI locally
+(`docs/guides/RUN_THE_APP.md`). Hosting it online is possible but optional; the
+hosted copy was shut down in November 2026 (`docs/guides/DEPLOY.md`).
 
-## *Background*
-Our lab studies sleep in the context of addiction and dopamine. One of our recent [publications](https://www.nature.com/articles/s41386-020-00879-2) shows that dopamine uptake rates vary across the sleep/wake cycle, and more recent data from our lab indicate that restoring sleep during withdrawal from cocaine reduces drug craving and normalizes striatal dopamine transmission.  Pretty neat!
+---
 
-As cool as sleep studies may be, in our lab they have historically been a pain to do. We hand-score all of the sleep data, assigning each 10 second bin a score of Wake, Non REM, or REM. Scoring this way takes ~2 hours per 24hr recording. Considering we record each animal for 7+ days, that's 14+ hours of labor to score the data from just *one* rat. My first goal for this project was to create a ML model that could automatically generate scores from the raw data. This has cut our analysis time down from 14 hours to several minutes.
+## I want to ... (start here)
 
-The next issue to solve was related to the software we had been using to view and score our data. The program was slow, buggy, and prone to crashing. And upgrading to its newest version would have cost alot of $$$. As an alternative I generated a GUI in which users can load raw data and view plots containing eeg/emg signals, a hypnogram, a power spectrum, and a simple bar plot. This required learning PyQt and took alot of trial and error - but it was worth it!
+Each guide is written to be handed to an AI assistant along with your question.
+Open the file, paste it (or point your assistant at it), and say what you want to do.
 
-In the end I was able to combine the model and the GUI, so that the user can load a file, score it instantly, and then cruise through the data and see how well the model performed. See the walkthrough video above for a demonstration. We're calling this program Mora, after the demon from slavic mythology that causes nightmares 😵.
+| I want to... | Read this | Needs |
+|---|---|---|
+| Set up a Windows computer for the first time | [docs/guides/SETUP_WINDOWS.md](docs/guides/SETUP_WINDOWS.md) | Nothing; installs everything |
+| Set up a Mac for the first time | [docs/guides/SETUP.md](docs/guides/SETUP.md) | Python, Node |
+| Open the project in PyCharm | [docs/guides/PYCHARM.md](docs/guides/PYCHARM.md) | Setup done |
+| Run the GUI on my own machine and score a recording | [docs/guides/RUN_THE_APP.md](docs/guides/RUN_THE_APP.md) | Setup done |
+| Understand how the pieces fit together | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Nothing |
+| Retrain the model (new recordings, new labels) | [docs/guides/RETRAIN_MODEL.md](docs/guides/RETRAIN_MODEL.md) | Setup, labeled data |
+| Evaluate a model / compare two models | [docs/guides/EVALUATE_MODEL.md](docs/guides/EVALUATE_MODEL.md) | A trained model |
+| Try a new feature (input to the model) | [docs/guides/ADD_A_FEATURE.md](docs/guides/ADD_A_FEATURE.md) | Retrain guide first |
+| Change something in the GUI | [docs/guides/EDIT_THE_UI.md](docs/guides/EDIT_THE_UI.md) | Node |
+| Understand the GUI's design and behavior | [docs/GUI_DESIGN.md](docs/GUI_DESIGN.md) | Nothing |
+| Understand the model and its known limits | [docs/MODEL.md](docs/MODEL.md) | Nothing |
+| See the served model's accuracy, precision, recall | [docs/MODEL_CARD.md](docs/MODEL_CARD.md) | Nothing |
+| Score files from the command line / in bulk | [docs/guides/CLI.md](docs/guides/CLI.md) | Setup |
+| Run the tests | [docs/guides/TESTING.md](docs/guides/TESTING.md) | Setup |
+| Host the app online again (optional) | [docs/guides/DEPLOY.md](docs/guides/DEPLOY.md) | Railway / Cloudflare accounts |
+| Know what files the pipeline expects | [docs/DATA_FORMATS.md](docs/DATA_FORMATS.md) | Nothing |
+| Turn on API keys / rate limits (only matters if hosted) | [docs/SECURITY_GUIDE.md](docs/SECURITY_GUIDE.md) | Hosted backend |
 
-Future additions will include options to train a new model, evaluate model performance, and run batch analyses to make things even faster.
+If you are an AI assistant reading this: `CLAUDE.md` at the repo root is the short
+project brief. Read it, then the guide matching the user's task.
+
+---
+
+## Quick start (after setup)
+
+Windows: double-click `scripts\windows\start_backend.bat`, then
+`scripts\windows\start_gui.bat`. Mac: `bash scripts/mac/start_backend.sh` and
+`bash scripts/mac/start_gui.sh` in two terminals. Then open http://localhost:3000.
+
+By hand:
+
+```bash
+# Terminal 1 - API
+cd backend
+source ../.venv/bin/activate        # Windows: ..\.venv\Scripts\Activate.ps1
+uvicorn app.main:app --reload --port 8000
+
+# Terminal 2 - GUI
+cd frontend
+npm run dev
+# open http://localhost:3000
+```
+
+## Repository map
+
+```
+backend/            FastAPI server. app/ is the code, models/ holds the served model .pkl
+frontend/           React + TypeScript web app (Vite, Tailwind, Plotly)
+sleep_features/     Feature engineering package: WAV -> per-epoch feature table (+ QC, OOD, reliability)
+model/              train.py, evaluate.py, diagnostics, cross-validation, model_config.json
+model/experiments/  Research scripts behind the v2 feature decisions (not used in production)
+cli/                mora_cli.py: score files locally or via the API
+scripts/            Double-click / one-line scripts: setup, start backend, start GUI (windows/ and mac/)
+tests/              pytest suite (unit + integration + golden sample)
+docs/               All documentation (guides/ = task walkthroughs; archive/ = history)
+model_artifacts/    Every trained model, one folder per version (committed)
+feature_store/      Feature tables built from training_data (NOT in git)
+training_data/      Raw WAVs + hand-scored labels (NOT in git; see docs/DATA_FORMATS.md)
+model_cards/        HTML reports per model version (NOT in git)
+sample_data/        A tiny WAV + scores for smoke tests
+notebooks/          Legacy exploration notebooks (stale paths; kept for reference)
+```
+
+## Background
+
+Our lab studies sleep in the context of addiction and dopamine. Hand-scoring a
+24-hour EEG/EMG recording in 10-second epochs takes a trained person most of a day.
+This project automates the first pass with an XGBoost classifier trained on
+hand-scored recordings, and gives non-programmers a browser tool to review and
+correct the result. Current model agreement with human scorers is about kappa 0.84;
+REM is the hardest state (recall about 0.75 on a new animal). See [docs/MODEL.md](docs/MODEL.md)
+and [docs/MODEL_CARD.md](docs/MODEL_CARD.md).
