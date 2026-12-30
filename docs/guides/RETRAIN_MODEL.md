@@ -145,9 +145,11 @@ is what gets served; see `DEPLOY.md`.)
 
 ## Step 5: record it
 
-Add an entry to `model/CHANGELOG.md`: date, version, what data, holdout kappa and
-REM recall, and anything you decided (e.g. "ZZ27 excluded, labels disputed").
-Future-you will want it.
+1. Run `python -m model.model_card_metrics <model_id>` (see `EVALUATE_MODEL.md`) and
+   update `docs/MODEL_CARD.md` with the new numbers, data, and hyperparameters.
+2. Add an entry to `model/CHANGELOG.md`: date, version, what data, LOO kappa and
+   REM recall, and anything you decided (e.g. "ZZ27 excluded, labels disputed").
+   Future-you will want it.
 
 ## Common problems
 

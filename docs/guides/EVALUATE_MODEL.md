@@ -58,9 +58,22 @@ absolute values are not.
 ## The honest number: leave-one-animal-out (LOO)
 
 Train on all animals but one, test on the held-out animal, repeat for every animal.
-This is what the numbers in `docs/MODEL.md` and `docs/REM_RECALL_EXPERIMENT.md` are,
-and it is the right estimate of "how will this do on the next rat". Slower (one
-model fit per animal).
+This is what the numbers in `docs/MODEL_CARD.md` and `docs/MODEL.md` are, and it is
+the right estimate of "how will this do on the next rat". Slower (one model fit per
+animal).
+
+For a trained model, the one-liner that produces everything the model card needs
+(held-out and LOO accuracy, kappa, per-class precision/recall/F1, per-animal table):
+
+```bash
+python -m model.model_card_metrics XGBoost_1.3.0
+```
+
+It reads the model's metadata to find its feature store and hyperparameters, and
+writes `model_artifacts/XGBoost_1.3.0/XGBoost_1.3.0_model_card_metrics.json`. Copy
+the numbers into `docs/MODEL_CARD.md`.
+
+To compare two feature sets under LOO instead:
 
 ```bash
 python -m model.experiments.compare_feature_sets \

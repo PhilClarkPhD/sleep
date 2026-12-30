@@ -6,10 +6,10 @@ For *how to run* things see `docs/guides/RETRAIN_MODEL.md` and `EVALUATE_MODEL.m
 ## Task
 
 Input: a 10-second epoch of EEG and EMG from a rat. Output: Wake, Non REM, or REM.
-Ground truth: a trained human's scores for the same epochs. Roughly 85,000 labeled
-epochs from 10 recordings (one 24-hour baseline day per animal, `ZZ01`–`ZZ32`).
-Class balance is about 45% Wake, 47% NREM, 8% REM, so REM is the rare class and the
-hard one.
+Ground truth: a trained human's scores for the same epochs. 10 recordings exist (one
+24-hour baseline day per animal, `ZZ01`–`ZZ32`); the served model trains on 9 of them
+(ZZ01 excluded, weak-theta electrode), 73,256 scored epochs. Class balance is about
+53% Wake, 39% NREM, 8% REM, so REM is the rare class and the hard one.
 
 ## Pipeline
 

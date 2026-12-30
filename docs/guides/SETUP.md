@@ -27,10 +27,9 @@ via `asdf` (see `.tool-versions`); either is fine.
 ```bash
 git clone git@github.com:PhilClarkPhD/sleep.git
 cd sleep
-git checkout claude/refactor
 ```
 
-`claude/refactor` is the current working branch. `main` is older.
+`main` is the working branch (the refactor branch was merged in December 2026).
 
 ## 2. Python environment (backend, model, CLI, tests)
 

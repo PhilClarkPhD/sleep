@@ -8,7 +8,8 @@ guide for the day someone wants a shared URL again; the config files
 are still in the repo and worked as of the shutdown.
 
 When it was live, the flow was: **commit, push to `claude/refactor`, wait two
-minutes.** Both hosts watched that branch. The rest of this page records the
+minutes.** Both hosts watched that branch (since merged into `main`; if re-hosting,
+point the hosts at `main`). The Railway service was deleted in December 2026. The rest of this page records the
 settings that made that work.
 
 ## Where things run

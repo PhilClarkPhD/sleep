@@ -99,5 +99,5 @@ handling.
 
 ## Sharing the change
 
-Commit and push to `claude/refactor`. Anyone running locally gets it with
+Commit and push to `main`. Anyone running locally gets it with
 `git pull` and a restart of `npm run dev`. Hosting is optional; see `DEPLOY.md`.

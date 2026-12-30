@@ -70,8 +70,7 @@ ends up doing a lot of UI work.
 ## 7. Git inside PyCharm
 
 The Git menu / "Commit" tab (Alt+0) works out of the box once Git for Windows is
-installed. Branch name is shown bottom right; it should say `claude/refactor`
-(or `main` after the merge). "Update Project" = `git pull`. Commit and Push are
+installed. Branch name is shown bottom right; it should say `main`. "Update Project" = `git pull`. Commit and Push are
 in the Git menu.
 
 ## Things to ignore

@@ -58,11 +58,10 @@ mkdir $HOME\code
 cd $HOME\code
 git clone https://github.com/PhilClarkPhD/sleep.git
 cd sleep
-git checkout claude/refactor
 ```
 
 Success looks like: `cd sleep` works and `dir` shows `backend`, `frontend`,
-`model`, `docs`. (`claude/refactor` is the current working branch; `main` is older.)
+`model`, `docs`. You are on `main`, the working branch.
 
 If GitHub asks you to log in, a browser window opens; sign in with the GitHub
 account that has been given access to the repo.

@@ -2,7 +2,7 @@
 
 Trained 2026-12-30. This is the model in `backend/models/` that the GUI and CLI use.
 Numbers below come from `model_artifacts/XGBoost_1.3.0/XGBoost_1.3.0_model_card_metrics.json`,
-produced by the script described under "Reproduce".
+produced by `python -m model.model_card_metrics XGBoost_1.3.0`.
 
 ## Summary
 
@@ -153,7 +153,10 @@ python -m model.train --config model/model_config.json
 python -m model.evaluate --model model_artifacts/XGBoost_1.3.0/XGBoost_1.3.0.pkl --no-filter
 ```
 
-The LOO numbers come from refitting with the saved `best_params` on each
-leave-one-animal-out fold; `docs/guides/EVALUATE_MODEL.md` shows how. Promote a
+```bash
+python -m model.model_card_metrics XGBoost_1.3.0   # held-out + LOO numbers for this card
+```
+
+Promote a
 model by copying its `.pkl` and `_ood.pkl` into `backend/models/`
 (`docs/guides/RETRAIN_MODEL.md`).
