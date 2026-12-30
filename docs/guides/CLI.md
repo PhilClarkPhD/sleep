@@ -42,7 +42,7 @@ Output (table mode):
 
 ```
 Scoring: recording.wav
-  Loading model from .../backend/models/XGBoost_1.2.4.pkl
+  Loading model from .../backend/models/XGBoost_1.3.0.pkl
   Scoring...
 
 Summary:

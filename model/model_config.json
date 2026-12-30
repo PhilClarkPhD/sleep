@@ -1,10 +1,10 @@
 {
-  "model_version": "1.2.4",
+  "model_version": "1.3.0",
   "model_name": "XGBoost",
   "paths": {
     "artifacts_path": "model_artifacts",
     "feature_store_directory": "feature_store",
-    "feature_store_table": "features_2026-10-25_22-51-28.csv"
+    "feature_store_table": "features_2026-12-30_11-03-34.csv"
   },
   "feature_cols": [
     "EEG_quantile_80",
@@ -18,7 +18,7 @@
     "theta_over_delta"
   ],
   "drop_unscored": true,
-  "use_rule_based_filter": true,
+  "use_rule_based_filter": false,
   "target_col": "score",
   "group_col": "ID_day",
   "time_series_index": "epoch",
@@ -69,5 +69,5 @@
   "cv_folds": 5,
   "n_iter": 50,
   "eval_metric": "f1_weighted",
-  "notes": "v1 feature set (9 cols), robust_mad normalization, 10-animal 2026-10-25 store. Replace feature_store_table with your own build."
+  "notes": "v1 feature set (9 cols), robust_mad normalization, 9-animal 2026-12-30 store (ZZ01 excluded via labels.json). Held-out metrics are on unfiltered predictions, matching how the app serves scores. Replace feature_store_table with your own build."
 }

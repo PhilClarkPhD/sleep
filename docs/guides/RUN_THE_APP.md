@@ -30,7 +30,7 @@ cd backend
 uvicorn app.main:app --reload --port 8000
 ```
 
-Success looks like a line containing `Model loaded successfully: 1.2.4` (version
+Success looks like a line containing `Model loaded successfully: 1.3.0` (version
 may differ) followed by `Uvicorn running on http://127.0.0.1:8000`.
 
 Check it in a browser: http://localhost:8000/api/v1/health should show
@@ -52,17 +52,15 @@ npm run dev
 Success looks like `Local: http://localhost:3000/`. Open that in Chrome or Edge
 (best; Safari and Firefox work but lack the "choose export folder" feature).
 
-The page header should show "Model: XGBoost v1.2.4" (or similar). If it shows
+The page header should show "Model: XGBoost v1.3.0" (or similar). If it shows
 "Connecting to API..." forever, the backend isn't running on port 8000.
 
 ## 3. Score a recording
 
 1. Drag a stereo WAV (channel 1 EEG, channel 2 EMG) onto the upload box, or click to
    browse. `sample_data/sample_signal.wav` is a 90-minute test file.
-2. Leave "Baseline epoch" at 2. It only matters for the older model; newer models
-   ignore it.
-3. Wait for the progress bar. A 24-hour file takes about 30 to 60 seconds.
-4. You get: the epoch viewer (EEG, EMG, power spectrum), the hypnogram, the summary
+2. Wait for the progress bar. A 24-hour file takes about 30 to 60 seconds.
+3. You get: the epoch viewer (EEG, EMG, power spectrum), the hypnogram, the summary
    with counts and percentages, Recording Settings, and the Export panel.
 
 If an amber box appears under "Scoring Results" saying "Review recommended", the

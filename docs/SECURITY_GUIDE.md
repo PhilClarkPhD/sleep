@@ -1,5 +1,7 @@
 # Security Guide for Mora Sleep Scoring
 
+> **Note (Dec 2026):** the hosted backend has been shut down; everyone runs Mora locally. Nothing in this document is needed for local use. Keep it for re-hosting (see `docs/guides/DEPLOY.md`). Hostnames below are historical.
+
 A beginner-friendly explanation of the security features.
 
 ---

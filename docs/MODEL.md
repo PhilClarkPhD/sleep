@@ -68,13 +68,18 @@ detectable by any of these without labels.
 ## Performance
 
 Honest estimate = leave-one-animal-out (train on 8, test on the 9th, repeat).
-The served model (`XGBoost_1.2.4`, v1 features, 5 animals, time-split holdout) and
-the v2.1 candidate (9 animals, LOO):
+The served model (`XGBoost_1.3.0`, v1 features, `robust_mad`, 9 animals; full card in
+`docs/MODEL_CARD.md`), its predecessor, and the v2.1 research candidate:
 
 | | kappa | balanced acc | REM recall | REM precision | transition acc |
 |---|---|---|---|---|---|
-| Served 1.2.4 (holdout) | 0.84 | – | 0.76 | – | 0.71 |
+| **Served 1.3.0 (LOO, 9 animals)** | 0.80 | 0.84 | 0.74 | 0.84 | – |
+| Served 1.3.0 (time-split holdout) | 0.85 | 0.84 | 0.65 | 0.86 | 0.79 |
+| Old 1.2.4 (holdout, 5 animals, filtered) | 0.84 | – | 0.76 | – | 0.71 |
 | v2.1 candidate (LOO, 9 animals) | 0.84 | 0.88 | 0.80 | 0.90 | 0.74 |
+
+The v2.1 candidate is still the better model on paper; it is not served because the
+v2 feature set is not yet wired into `model/train.py` (backlog item 2).
 
 Per-animal REM recall in the candidate ranges from 0.66 (ZZ05) to 0.97 (ZZ25).
 Human-vs-human agreement on REM is not much better than this, so expect the
@@ -97,8 +102,9 @@ per-epoch classifier.
 - **Cost-sensitive REM weights only 1–2**, not 3–5: higher weights trade precision
   for recall the lab doesn't want.
 - **OOD is a recording warning, not per-epoch blanking** (2026-11-13).
-- **`robust_mad` normalization replaces the baseline epoch.** Remove the GUI input
-  once a `robust_mad` model is deployed.
+- **`robust_mad` normalization replaces the baseline epoch.** Done 2026-12-30: the
+  served model (1.3.0) is `robust_mad` and the GUI input is gone. The API still
+  accepts `start_epoch` for legacy models; the GUI and CLI no longer send it.
 
 ## What's next (open backlog, in priority order)
 
@@ -107,9 +113,8 @@ per-epoch classifier.
    affected animals, no animal loses). Bump `FEATURE_CODE_VERSION`.
 2. Wire the v2 feature set into `model/train.py` (currently only in experiments),
    train and promote the v2.1 candidate with its OOD detector.
-3. Remove the baseline-epoch input from the GUI and API once (2) is served.
-4. Re-review ZZ27's labels with the lab; ask how the older cohort was scored.
-5. Revisit reliability thresholds when the cohort passes ~15 animals.
+3. Re-review ZZ27's labels with the lab; ask how the older cohort was scored.
+4. Revisit reliability thresholds when the cohort passes ~15 animals.
 
 ## Where the evidence is
 

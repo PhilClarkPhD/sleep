@@ -36,6 +36,7 @@ Open the file, paste it (or point your assistant at it), and say what you want t
 | Change something in the GUI | [docs/guides/EDIT_THE_UI.md](docs/guides/EDIT_THE_UI.md) | Node |
 | Understand the GUI's design and behavior | [docs/GUI_DESIGN.md](docs/GUI_DESIGN.md) | Nothing |
 | Understand the model and its known limits | [docs/MODEL.md](docs/MODEL.md) | Nothing |
+| See the served model's accuracy, precision, recall | [docs/MODEL_CARD.md](docs/MODEL_CARD.md) | Nothing |
 | Score files from the command line / in bulk | [docs/guides/CLI.md](docs/guides/CLI.md) | Setup |
 | Run the tests | [docs/guides/TESTING.md](docs/guides/TESTING.md) | Setup |
 | Host the app online again (optional) | [docs/guides/DEPLOY.md](docs/guides/DEPLOY.md) | Railway / Cloudflare accounts |
@@ -94,4 +95,5 @@ Our lab studies sleep in the context of addiction and dopamine. Hand-scoring a
 This project automates the first pass with an XGBoost classifier trained on
 hand-scored recordings, and gives non-programmers a browser tool to review and
 correct the result. Current model agreement with human scorers is about kappa 0.84;
-REM is the hardest state (recall about 0.8). See [docs/MODEL.md](docs/MODEL.md).
+REM is the hardest state (recall about 0.75 on a new animal). See [docs/MODEL.md](docs/MODEL.md)
+and [docs/MODEL_CARD.md](docs/MODEL_CARD.md).

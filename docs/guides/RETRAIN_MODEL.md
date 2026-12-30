@@ -105,7 +105,7 @@ Output in `model_artifacts/XGBoost_<version>/`:
 Compare the holdout numbers to the previous model (its metadata has them too):
 
 ```bash
-python -m model.evaluate --model model_artifacts/XGBoost_1.2.4/XGBoost_1.2.4.pkl
+python -m model.evaluate --model model_artifacts/XGBoost_1.3.0/XGBoost_1.3.0.pkl
 python -m model.evaluate --model model_artifacts/XGBoost_<new>/XGBoost_<new>.pkl
 ```
 
@@ -155,7 +155,7 @@ Future-you will want it.
   column that isn't in the store. Check the store's header and `--feature-set`.
 - `baseline_epoch normalization needs a *_epoch.txt`: you passed the legacy
   normalization. Use `robust_mad`.
-- The new model is served with a "baseline epoch" input in the GUI: the model's
+- Backend log says "legacy path (baseline epoch=...)" when scoring: the model's
   metadata has no `normalization.strategy`, meaning the feature store had no
   manifest. Rebuild the store with the current code.
 - Backend refuses to start with "Incompatible feature code": the model was trained

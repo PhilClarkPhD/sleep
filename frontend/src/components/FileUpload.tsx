@@ -16,13 +16,11 @@ export function FileUpload() {
     uploadState,
     uploadProgress,
     errorMessage,
-    baselineEpoch,
     setUploadState,
     setUploadProgress,
     setError,
     setFileName,
     setScoringResults,
-    setBaselineEpoch,
     reset,
   } = useAppStore();
 
@@ -44,7 +42,7 @@ export function FileUpload() {
 
     try {
       // Score the file with signal data for visualization
-      const result = await scoreFile(file, baselineEpoch, true, (progress) => {
+      const result = await scoreFile(file, true, (progress) => {
         setUploadProgress(progress);
         if (progress === 100) {
           setUploadState('processing');
@@ -67,7 +65,7 @@ export function FileUpload() {
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');
     }
-  }, [baselineEpoch, setUploadState, setUploadProgress, setError, setFileName, setScoringResults]);
+  }, [setUploadState, setUploadProgress, setError, setFileName, setScoringResults]);
 
   // Set up dropzone
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
@@ -85,25 +83,6 @@ export function FileUpload() {
 
   return (
     <div className="w-full max-w-2xl mx-auto">
-      {/* Baseline epoch selector */}
-      <div className="mb-4 flex items-center gap-4">
-        <label htmlFor="baseline-epoch" className="text-sm font-medium text-gray-700">
-          Baseline Epoch:
-        </label>
-        <input
-          id="baseline-epoch"
-          type="number"
-          min="0"
-          value={baselineEpoch}
-          onChange={(e) => setBaselineEpoch(parseInt(e.target.value) || 0)}
-          className="w-20 px-2 py-1 border border-gray-300 rounded-md text-sm"
-          disabled={isProcessing}
-        />
-        <span className="text-xs text-gray-500">
-          (Choose a Wake epoch for normalization)
-        </span>
-      </div>
-
       {/* Dropzone */}
       <div
         {...getRootProps()}

@@ -35,7 +35,6 @@ interface AppState {
   reliability: RecordingReliability | null;
   modelVersion: string | null;
   samplerate: number | null;
-  baselineEpoch: number;
 
   // Signal data for visualization
   signalData: SignalData | null;
@@ -65,7 +64,6 @@ interface AppState {
   setError: (message: string | null) => void;
   setFileName: (name: string | null) => void;
   setExportDirHandle: (handle: FileSystemDirectoryHandle | null) => void;
-  setBaselineEpoch: (epoch: number) => void;
   setScoringResults: (
     epochs: EpochScore[],
     unfilteredEpochs: EpochScore[],
@@ -119,7 +117,6 @@ const initialState = {
   reliability: null,
   modelVersion: null,
   samplerate: null,
-  baselineEpoch: 2,
   signalData: null,
   modelInfo: null,
   currentEpoch: 0,
@@ -143,8 +140,6 @@ export const useAppStore = create<AppState>((set, get) => ({
   setFileName: (fileName) => set({ fileName }),
 
   setExportDirHandle: (exportDirHandle) => set({ exportDirHandle }),
-
-  setBaselineEpoch: (baselineEpoch) => set({ baselineEpoch }),
 
   setScoringResults: (epochs, unfilteredEpochs, summary, modelVersion, samplerate, signalData, reliability) => set({
     epochs,

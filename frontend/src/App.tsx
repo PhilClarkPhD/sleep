@@ -198,10 +198,6 @@ function App() {
                 (EEG on channel 1, EMG on channel 2)
               </li>
               <li>
-                <strong>Set baseline epoch:</strong> Choose an epoch where the animal is awake
-                (default is epoch 2, which is seconds 20-30)
-              </li>
-              <li>
                 <strong>Upload:</strong> Drag and drop your WAV file or click to browse
               </li>
               <li>

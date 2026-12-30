@@ -5,6 +5,21 @@
 - Make generating the model cards a config option
 - Validations: eg validate monotonic increasing epoch if using for time series index
 
+## 2026-12-30 (XGBoost 1.3.0 served)
+### ADDED
+- **XGBoost 1.3.0** trained and promoted to `backend/models/`: v1 features (9 cols),
+  `robust_mad` normalization, 9 animals (ZZ01 excluded via `labels.json`), feature
+  store `features_2026-12-30_11-03-34.csv`. Leave-one-animal-out: kappa 0.80,
+  accuracy 0.89, REM recall 0.74 / precision 0.84. Full numbers in `docs/MODEL_CARD.md`
+  and `model_artifacts/XGBoost_1.3.0/XGBoost_1.3.0_model_card_metrics.json`.
+### CHANGED
+- **Baseline-epoch input removed from the GUI** (`FileUpload.tsx`, store, `sleepApi.ts`,
+  help text). The API still accepts `start_epoch` for legacy models; nothing sends it.
+- `model_config.json`: `use_rule_based_filter` is now `false` so the held-out metrics
+  `train.py` prints describe unfiltered predictions, which is what the app serves.
+- `XGBoost_1.2.4.pkl` removed from `backend/models/` (artifact kept in `model_artifacts/`).
+- Merged `main` (legacy PyQt light/dark changes; superseded by the React GUI).
+
 ## 2026-11-13 (hand-off cleanup)
 ### CHANGED
 - Documentation rewritten for hand-off: `README.md` task index, `docs/ARCHITECTURE.md`,

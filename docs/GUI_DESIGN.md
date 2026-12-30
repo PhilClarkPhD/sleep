@@ -20,12 +20,12 @@ To change it, see `docs/guides/EDIT_THE_UI.md`.
 
 ```
 ┌───────────────────────────────────────────────────────────────────────┐
-│ Mora Sleep Scoring                    Model: XGBoost v1.2.4      ⚙    │  header
+│ Mora Sleep Scoring                    Model: XGBoost v1.3.0      ⚙    │  header
 ├───────────────────────────────────────────────────────────────────────┤
 │ [API key panel, collapsed unless the server needs a key]              │
 │ [status banner: Connecting… / Authentication required / API error]    │
 ├───────────────────────────────────────────────────────────────────────┤
-│ Upload box (drag & drop .wav)   Baseline epoch [2]                    │  FileUpload
+│ Upload box (drag & drop .wav)                                         │  FileUpload
 ├───────────────────────────────────────────────────────────────────────┤  ── after scoring ──
 │ ◀ Prev  Epoch 1234 / 8640  Next ▶   Find  Next REM   Window [5]  Reset Y │
 │ ┌──────── EEG (3 cols) ──────────┐ ┌ Power spectrum ┐                 │  EpochViewer
@@ -51,7 +51,7 @@ Before a file is scored, a "How to use" list sits where the results will be.
 
 | Component | Responsibility |
 |---|---|
-| `FileUpload` | Drop zone (react-dropzone), baseline epoch input, upload progress, "Score another file" |
+| `FileUpload` | Drop zone (react-dropzone), upload progress, "Score another file" |
 | `EpochViewer` | The scoring workbench: navigation bar, window size, plot grid, score buttons, keyboard handler, Find dialog |
 | `SignalPlot` | One Plotly trace (EEG or EMG) for `windowSize` epochs centred on the current one, background shaded by state, Y-axis lock |
 | `PowerSpectrum` | Current epoch's 0–50 Hz spectrum, Y-axis lock |
@@ -75,7 +75,7 @@ nothing is passed down through props beyond trivial values.
 
 | Group | Fields | Actions |
 |---|---|---|
-| Upload | `uploadState` (idle/uploading/processing/complete/error), `uploadProgress`, `errorMessage`, `fileName`, `baselineEpoch` | `setUploadState`, `setError`, `reset` (keeps the export folder) |
+| Upload | `uploadState` (idle/uploading/processing/complete/error), `uploadProgress`, `errorMessage`, `fileName` | `setUploadState`, `setError`, `reset` (keeps the export folder) |
 | Results | `epochs` (shown), `filteredEpochs`, `unfilteredEpochs`, `showFiltered`, `summary`, `reliability`, `modelVersion`, `samplerate`, `signalData`, `modelInfo` | `setScoringResults`, `toggleFilter` |
 | Navigation | `currentEpoch`, `windowSize` | `setCurrentEpoch`, `goToNext/PrevEpoch`, `goToNextREM`, `setWindowSize` |
 | Editing | `editedEpochs` (Set), `hasUnsavedChanges` | `updateEpochScore` (also recomputes the summary), `clearAllScores`, `importScores` |
@@ -117,6 +117,4 @@ Nothing is persisted. A reload clears the session; that is deliberate for now
 
 - Uppercase `.WAV` is not stripped from the export filename (`X.WAV_scores.csv`).
 - `datetime` in exports is UTC, not local time.
-- The baseline-epoch input is meaningless for `robust_mad` models and should be
-  removed once one is served (`docs/MODEL.md`, backlog item 3).
 - No session persistence: closing the tab loses edits.

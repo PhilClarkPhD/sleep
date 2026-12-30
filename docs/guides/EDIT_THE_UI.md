@@ -78,11 +78,6 @@ component from `react-plotly.js` with a `data` array and a `layout` object; the
 Plotly docs apply directly. Y-axis locking is shared logic: see how `SignalPlot`
 uses `yAxisRanges` and `YAxisControl`.
 
-**Remove the baseline epoch input** (planned once a `robust_mad` model is served):
-delete the input in `FileUpload.tsx`, the `baselineEpoch` field/action in the
-store, and stop sending `start_epoch` in `sleepApi.scoreFile`. The API will keep
-accepting the field, so nothing breaks if you do it in stages.
-
 **Talk to a new backend endpoint.** Add a function in `api/sleepApi.ts` next to
 `getModelInfo`; it already handles the base URL and the `X-API-Key` header.
 

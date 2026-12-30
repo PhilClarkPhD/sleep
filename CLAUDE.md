@@ -1,5 +1,9 @@
 # Project brief for AI assistants
 
+claude session 12/19: claude --resume 99b1d21e-314a-4399-b094-b9511e92f001
+
+
+
 This repo is **Mora**: automated sleep-state scoring (Wake / Non REM / REM, 10 s
 epochs) for rat EEG/EMG recordings, plus a web app to review and correct the scores.
 Treat the user as a neuroscientist who may not be a programmer. Explain web and
@@ -13,7 +17,7 @@ the output.
 - `backend/`: FastAPI server; serves the `.pkl` in `backend/models/`. `app/services/scoring_service.py` is the pipeline.
 - `frontend/`: React + TypeScript GUI. One page, one Zustand store, one API module.
 - `cli/mora_cli.py`: command-line scoring, same code path as the backend.
-- `docs/`: **start at `README.md`'s "I want to..." table**, which maps tasks to guides in `docs/guides/`.
+- `docs/`: **start at** `README.md`**'s "I want to..." table**, which maps tasks to guides in `docs/guides/`.
 
 ## Facts that are easy to get wrong
 

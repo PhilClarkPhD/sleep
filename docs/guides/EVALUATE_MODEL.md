@@ -26,7 +26,7 @@ animal".
 ## Evaluate one saved model
 
 ```bash
-python -m model.evaluate --model model_artifacts/XGBoost_1.2.4/XGBoost_1.2.4.pkl
+python -m model.evaluate --model model_artifacts/XGBoost_1.3.0/XGBoost_1.3.0.pkl
 ```
 
 By default this uses the model's own holdout slice (`<model_id>_test_data.csv`,
@@ -45,7 +45,7 @@ feature importances. Options:
 Same data, same settings:
 
 ```bash
-python -m model.evaluate --model model_artifacts/XGBoost_1.2.4/XGBoost_1.2.4.pkl \
+python -m model.evaluate --model model_artifacts/XGBoost_1.3.0/XGBoost_1.3.0.pkl \
     --data feature_store/features_<ts>.csv --no-filter --output-json old.json
 python -m model.evaluate --model model_artifacts/XGBoost_1.2.5/XGBoost_1.2.5.pkl \
     --data feature_store/features_<ts>.csv --no-filter --output-json new.json
@@ -97,7 +97,7 @@ much the labels disagree. Known patterns from the 2026-10 cohort:
 Every `.pkl` carries its training-time metrics:
 
 ```bash
-python -c "import joblib; m=joblib.load('model_artifacts/XGBoost_1.2.4/XGBoost_1.2.4.pkl')[1]; \
+python -c "import joblib; m=joblib.load('model_artifacts/XGBoost_1.3.0/XGBoost_1.3.0.pkl')[1]; \
 print({k:m[k] for k in m if k.startswith('test_') or k in ('model_version','feature_store_table','normalization','feature_code_version')})"
 ```
 
